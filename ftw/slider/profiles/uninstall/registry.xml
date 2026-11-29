@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<registry>
+    <records prefix="plone.bundles/ftw-slider-resources"
+             interface="plone.base.interfaces.resources.IBundleRegistry"
+             remove="True"/>
+</registry>

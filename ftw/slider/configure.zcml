@@ -17,7 +17,6 @@
   <i18n:registerTranslations directory="locales" />
 
   <genericsetup:registerProfile
-      zcml:condition="not-have plone-5"
       name="default"
       title="ftw.slider"
       directory="profiles/default"
@@ -26,27 +25,27 @@
       />
 
   <genericsetup:registerProfile
-      zcml:condition="have plone-5"
-      name="default"
-      title="ftw.slider"
-      directory="profiles/default_plone5"
-      description="Installs the ftw.slider package"
-      provides="Products.GenericSetup.interfaces.EXTENSION"
-      />
-
-  <genericsetup:registerProfile
-      zcml:condition="have plone-5"
       name="uninstall"
       title="Uninstall ftw.slider"
-      directory="profiles/uninstall_plone5"
+      directory="profiles/uninstall"
       description="Uninstalls the ftw.slider package."
       provides="Products.GenericSetup.interfaces.EXTENSION"
-      for="Products.CMFPlone.interfaces.IMigratingPloneSiteRoot"
+      for="plone.base.interfaces.IMigratingPloneSiteRoot"
       />
 
   <!--upgrade-step:directory
       profile="ftw.slider:default"
       directory="./upgrades"
       /-->
+
+  <!-- ftw.upgrade steps above are not loaded -->
+  <genericsetup:upgradeStep
+      title="Plone 6.2 bundles"
+      description="Replace the requirejs bundle by slider-loader.js."
+      source="*"
+      destination="20261129000000"
+      handler=".upgrades.plone6.use_plone6_bundles"
+      profile="ftw.slider:default"
+      />
 
 </configure>

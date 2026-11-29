@@ -9,14 +9,14 @@ class SliderViewlet(ViewletBase):
     def render(self):
         context = self.context
 
-        plone = getMultiAdapter((self.context, self.request), name="plone")
-        if plone.isDefaultPageInFolder():
+        context_state = getMultiAdapter((self.context, self.request), name="plone_context_state")
+        if context_state.is_default_page():
             context = aq_parent(aq_inner(self.context))
 
-        containers = context.getFolderContents(
-            contentFilter={'portal_type': 'ftw.slider.Container'},
-            full_objects=True)
-        self.container = len(containers) > 0 and containers[0] or None
+        # @@contentlisting only exists on folderish contexts
+        listing = context.restrictedTraverse('@@contentlisting', None)
+        containers = listing(portal_type='ftw.slider.Container') if listing is not None else []
+        self.container = len(containers) > 0 and containers[0].getObject() or None
         if self.container:
             view = self.container.restrictedTraverse(SLIDER_VIEW, None)
             if view:

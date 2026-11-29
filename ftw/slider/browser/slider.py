@@ -16,7 +16,7 @@ class SliderView(BrowserView):
         return self.template()
 
     def panes(self):
-        return self.context.getFolderContents(full_objects=True)
+        return [pane.getObject() for pane in self.context.restrictedTraverse('@@contentlisting')()]
 
     def extend_translations(self, config):
         labels = {
@@ -52,8 +52,8 @@ class SliderView(BrowserView):
 class ContainerAddForm(DefaultAddForm):
 
     def render(self):
-        sliders = self.context.getFolderContents(
-            contentFilter={'portal_type': 'ftw.slider.Container'})
+        sliders = self.context.restrictedTraverse('@@contentlisting')(
+            portal_type='ftw.slider.Container')
 
         if len(sliders) > 0:
             IStatusMessage(self.request).add(

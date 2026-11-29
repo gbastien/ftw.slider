@@ -23,8 +23,7 @@ setup(name='ftw.slider',
       # Get more strings from
       # http://pypi.python.org/pypi?:action=list_classifiers
       classifiers=[
-          'Framework :: Plone :: 4.3',
-          'Framework :: Plone :: 5.1',
+          'Framework :: Plone :: 6.2',
           'Framework :: Plone',
           'Programming Language :: Python',
       ],
@@ -48,7 +47,6 @@ setup(name='ftw.slider',
           'Products.CMFCore',
           'Products.CMFPlone',
           'plone.api',
-          'plone.app.jquery >= 1.7.2',
           'plone.behavior',
           'plone.namedfile',
           'plone.dexterity',

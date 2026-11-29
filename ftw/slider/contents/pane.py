@@ -1,9 +1,9 @@
 from ftw.referencewidget.widget import ReferenceWidgetFactory
 from ftw.slider import _
 from ftw.slider.interfaces import IPane
-from pkg_resources import get_distribution
 from plone.app.textfield import RichText
 from plone.autoform import directives
+from plone.base import PloneMessageFactory as _PMF
 from plone.dexterity.content import Container
 from plone.namedfile.field import NamedBlobImage
 from plone.supermodel import model
@@ -11,14 +11,6 @@ from zope import schema
 from zope.interface import Invalid
 from zope.interface import implementer
 from zope.interface.interface import invariant
-
-
-IS_PLONE_5 = get_distribution('Plone').version >= '5'
-
-if not IS_PLONE_5:
-    from plone.app.dexterity import PloneMessageFactory as _PMF
-else:
-    from Products.CMFPlone import PloneMessageFactory as _PMF
 
 
 class IPaneSchema(model.Schema):

@@ -9,6 +9,21 @@ Changelog
 - Use a PEP 420 native namespace (setuptools 81 / Plone 6.2): removed `ftw/__init__.py`,
   Python 3 only from now on.
   [gbastien]
+- Replaced `getFolderContents` (removed in Plone 6) with the `@@contentlisting` view.
+  [gbastien]
+- Plone 6.2 only: removed the Plone 4 profile, `default_plone5` and `uninstall_plone5`
+  profiles are now `default` and `uninstall`, removed `plone.app.jquery` dependency.
+  [gbastien]
+- Fixed `ftw.slider.Pane` schema not found (`pkg_resources.get_distribution` is not
+  available with PEP 420 namespaces), use `plone.base.PloneMessageFactory`.
+  [gbastien]
+- Plone 6.2 loads jQuery asynchronously and has no requirejs: the bundle is now
+  `slider-loader.js` that loads `slick.min.js` and `slider.js` once `window.jQuery` is
+  available, removed requirejs compiled `slider-compiled.js`, `main.js` and `build.js`.
+  Upgrade step to `20261129000000` updates the bundle.
+  [gbastien]
+- Use `@@plone_context_state` `is_default_page` instead of deprecated `isDefaultPageInFolder`.
+  [gbastien]
 
 
 3.5.1 (2022-03-08)
