@@ -6,6 +6,9 @@ Changelog
 ------------------
 
 - Plone5.2/6 and Python3 compatibility. [gbastien]
+- Use a PEP 420 native namespace (setuptools 81 / Plone 6.2): removed `ftw/__init__.py`,
+  Python 3 only from now on.
+  [gbastien]
 
 
 3.5.1 (2022-03-08)

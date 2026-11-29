@@ -1,5 +1,8 @@
-from setuptools import setup, find_packages
+from setuptools import find_namespace_packages
+from setuptools import setup
+
 import os
+
 
 version = '3.5.2.dev0'
 
@@ -32,8 +35,8 @@ setup(name='ftw.slider',
       url='https://github.com/4teamwork/ftw.slider',
       license='GPL2',
 
-      packages=find_packages(exclude=['ez_setup']),
-      namespace_packages=['ftw'],
+      # PEP 420 native namespace: "ftw" isn't listed as a package.
+      packages=find_namespace_packages(include=['ftw.*']),
       include_package_data=True,
       zip_safe=False,
 
